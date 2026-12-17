@@ -17,12 +17,14 @@ DDCB salin-ke-register, dan SLL.
 2. **ZEXDOC** (Frank D. Cringle, 1994): exerciser yang
    memeriksa CRC hasil tiap kelompok instruksi terhadap
    Z80 asli, dijalankan di atas shim BDOS CP/M minimal.
-   **Status: parsial** — 6 subtes pertama OK tanpa satu
-   pun error (termasuk `<adc,sbc> hl` yang terpanjang),
-   4,31 miliar instruksi ditempuh sebelum larian terputus
-   restart lingkungan; larian penuh berlanjut dengan
-   checkpoint/resume (lihat CATATAN.md). ZEXALL di luar
-   lingkup (dinyatakan sejak awal).
+   **Hasil akhir (6 Des 2026): 66 dari 67 kelompok OK**,
+   5.764.170.016 instruksi dalam 4.398,9 detik, larian
+   selesai penuh ("Tests complete"). Satu kelompok
+   gagal CRC: `<adc,sbc> hl,<bc,de,hl,sp>` (diharapkan
+   `f8b4eaa9`, ditemukan `cc3e5b04`) — dicatat apa
+   adanya di CATATAN.md, termasuk kontrasnya dengan
+   larian parsial sebelumnya. ZEXALL di luar lingkup
+   (dinyatakan sejak awal).
 
 ## Berkas
 
@@ -48,8 +50,9 @@ python3 uji_irisan3.py   # ZEXDOC penuh (berjam-jam di
 - Irisan 1: **10 cek lulus**.
 - Irisan 2: **1.356/1.356 kasus Fuse cocok** (register,
   MEMPTR, keadaan, memori).
-- Irisan 3: **parsial** — 6 subtes ZEXDOC OK, 0 error;
-  larian penuh masih berjalan dengan checkpoint.
+- Irisan 3: **selesai 6 Des 2026** — ZEXDOC penuh
+  66/67 kelompok OK, 1 error CRC (`<adc,sbc> hl`),
+  5,76 miliar instruksi, 4.398,9 detik.
 
 ## Lingkup & batas jujur
 

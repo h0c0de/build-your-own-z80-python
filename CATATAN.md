@@ -62,7 +62,7 @@ dari data tests.in/tests.expected (bukan dari ingatan):
 Hasil akhir: **1.356/1.356 kasus cocok** — register,
 MEMPTR, baris keadaan, dan memori.
 
-## Irisan 3 — ZEXDOC (parsial, jujur)
+## Irisan 3 — ZEXDOC (selesai 6 Des 2026, 66/67 OK)
 
 Shim BDOS minimal: program dimuat di 0x0100, pintu BDOS
 di 0x0005 dicegat (C=2 tulis karakter di E, C=9 tulis
@@ -85,11 +85,40 @@ Kronologi larian penuh (dicatat apa adanya):
   atomik tiap 50 juta instruksi, jadi restart berikutnya
   tidak lagi mengulang dari nol.
 
-Kesimpulan irisan: **parsial terverifikasi** — tidak ada
-satu pun error CRC pada 6 subtes pertama (termasuk subtes
-aritmetika 16-bit terpanjang), dan bukti konformansi
-utama build ini adalah Fuse 1.356/1.356. Klaim "ZEXDOC
-penuh lulus" TIDAK dibuat sebelum larian 3 selesai;
-hasil akhirnya akan menyusul sebagai pembaruan berkas
-ini. ZEXALL tetap di luar lingkup (dinyatakan di
-RENCANA sejak awal).
+Kesimpulan irisan saat itu: **parsial terverifikasi** —
+tidak ada satu pun error CRC pada 6 subtes pertama, dan
+bukti konformansi utama build ini adalah Fuse
+1.356/1.356. Klaim "ZEXDOC penuh lulus" tidak dibuat
+sebelum larian 3 selesai. ZEXALL tetap di luar lingkup
+(dinyatakan di RENCANA sejak awal).
+
+### Hasil akhir larian 3 (6 Des 2026)
+
+Larian checkpoint/resume **selesai penuh** pada
+6 Des 2026 pukul 21:53 WITA (mtime log
+`../z80-ref/zexdoc-run.log`). Baris ringkasan log:
+
+```
+RINGKASAN: selesai=True halted=False
+instruksi=5,764,170,016 durasi=4398.9dtk
+ok_count=66 ada_error=True
+```
+
+- **66 dari 67 kelompok instruksi OK**, ditutup
+  "Tests complete".
+- **1 error CRC**: kelompok pertama
+  `<adc,sbc> hl,<bc,de,hl,sp>` — CRC diharapkan
+  `f8b4eaa9`, ditemukan `cc3e5b04`.
+- Total **5.764.170.016 instruksi** dalam
+  **4.398,9 detik** (±73,3 menit, ±1,31 juta
+  instruksi/detik).
+
+Catatan jujur: hasil ini **berbeda** dari larian 2,
+yang mencatat subtes `<adc,sbc> hl` yang sama sebagai
+OK tanpa error. Penyebab selisihnya (perubahan
+emulator sesudah larian 2, atau keadaan hasil resume
+checkpoint) **belum diinvestigasi** — jadi klaim yang
+sah adalah "ZEXDOC penuh selesai, 66/67 OK, 1 error
+CRC pada adc/sbc hl", bukan "ZEXDOC lulus penuh".
+Bukti konformansi utama build ini tetap Fuse
+1.356/1.356.
